@@ -1,5 +1,5 @@
 🦅 AIDA | Autonomous Intelligent Data Analyst
-
+🌐 **Live Demo:** https://aida-ai-data-analyst-zqqcyibykmfkwrwl5ceuk3.streamlit.app/
 An AI-powered data analysis platform built with Python and Streamlit.
 
 AIDA is an interactive data analysis application designed to help users explore datasets, evaluate data quality, perform Exploratory Data Analysis (EDA), build machine learning models, and generate actionable insights with an integrated AI assistant.
