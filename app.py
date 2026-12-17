@@ -1155,13 +1155,13 @@ def build_pdf_report(payload):
     os.path.dirname(os.path.abspath(__file__)),
     ".fonts",
     "NotoSansArabic_Condensed-Regular.ttf"
-)
+    )
 
-if not os.path.exists(font_path):
-    raise RuntimeError(f"Arabic font not found: {font_path}")
+    if not os.path.exists(font_path):
+        raise RuntimeError(f"Arabic font not found: {font_path}")
 
-if "AIDAArabic" not in pdfmetrics.getRegisteredFontNames():
-    pdfmetrics.registerFont(TTFont("AIDAArabic", font_path))
+    if "AIDAArabic" not in pdfmetrics.getRegisteredFontNames():
+        pdfmetrics.registerFont(TTFont("AIDAArabic", font_path))
 
     def rtl(value):
         text = html.unescape(str(value if value is not None else ""))
