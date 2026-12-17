@@ -98,3 +98,17 @@ Built with: Python and Streamlit
 ⸻
 
 Developed as a practical project combining data analytics, machine learning, and AI-assisted insights.
+
+## Project Screenshots
+
+### 1. AIDA Welcome Page
+![AIDA Welcome Page](welcome.png)
+
+### 2. Dataset Overview
+![Dataset Overview](overview.png)
+
+### 3. Dataset Preview
+![Dataset Preview](dataset-preview.png)
+
+### 4. Data Analysis
+![Data Analysis](data-analysis.png)
