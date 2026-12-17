@@ -1151,13 +1151,17 @@ def build_pdf_report(payload):
     import arabic_reshaper
     from bidi.algorithm import get_display
 
-    font_dir = os.path.join(os.environ.get("WINDIR", r"C:\Windows"), "Fonts")
-    candidates = [os.path.join(font_dir, x) for x in ("arial.ttf", "tahoma.ttf", "calibri.ttf")]
-    font_path = next((x for x in candidates if os.path.exists(x)), None)
-    if not font_path:
-        raise RuntimeError("Arabic font not found. Install Arial or Tahoma in Windows Fonts.")
-    if "AIDAArabic" not in pdfmetrics.getRegisteredFontNames():
-        pdfmetrics.registerFont(TTFont("AIDAArabic", font_path))
+    font_path = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)),
+    ".fonts",
+    "NotoSansArabic_Condensed-Regular.ttf"
+)
+
+if not os.path.exists(font_path):
+    raise RuntimeError(f"Arabic font not found: {font_path}")
+
+if "AIDAArabic" not in pdfmetrics.getRegisteredFontNames():
+    pdfmetrics.registerFont(TTFont("AIDAArabic", font_path))
 
     def rtl(value):
         text = html.unescape(str(value if value is not None else ""))
@@ -3203,7 +3207,12 @@ if uploaded_file is not None:
                     key="aida_assistant_download_json",
                 )
 
-            api_key = os.getenv("GEMINI_API_KEY", "").strip()
+            try:
+             api_key = st.secrets.get("GEMINI_API_KEY", "")
+            except (FileNotFoundError, KeyError):
+             api_key = ""
+
+            api_key = (api_key or os.getenv("GEMINI_API_KEY", "")).strip()
 
             if not api_key:
                 st.error(
